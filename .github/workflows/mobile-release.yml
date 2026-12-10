@@ -1,0 +1,61 @@
+name: Mobile Release
+
+# Attaches freshly built APKs to a GitHub Release when a `mobile-v*` tag is pushed.
+on:
+  push:
+    tags: ['mobile-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install NDK
+        run: sdkmanager "ndk;27.1.12297006"
+
+      - name: Install project dependencies
+        working-directory: mobile
+        run: npm ci
+
+      - name: Assemble release + debug APKs
+        working-directory: mobile/android
+        run: |
+          ./gradlew assembleRelease --no-daemon --console=plain
+          ./gradlew assembleDebug --no-daemon --console=plain
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p artifacts
+          cp mobile/android/app/build/outputs/apk/release/app-release.apk "artifacts/iFace-${GITHUB_REF_NAME}-release.apk"
+          cp mobile/android/app/build/outputs/apk/debug/app-debug.apk "artifacts/iFace-${GITHUB_REF_NAME}-debug.apk"
+          shasum -a 256 artifacts/*.apk > artifacts/SHA256SUMS.txt
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
+          generate_release_notes: true
+          body: |
+            iFace Android 原生应用（React Native）。
+
+            - `*-release.apk`：JS 已打进包内，安装后不依赖电脑，直接可用（推荐）
+            - `*-debug.apk`：需要 Metro 开发服务器，仅用于调试
+            - 安装方式：下载后允许「安装未知来源应用」即可安装
