@@ -10,7 +10,6 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-!mobile/dist/
 *.local
 .playwright-cli/
 
@@ -31,15 +30,3 @@ dist-ssr
 # Test output
 test-results/
 playwright-report/
-
-# React Native app (mobile/) build artifacts
-mobile/android/.gradle/
-mobile/android/app/build/
-mobile/android/build/
-mobile/android/local.properties
-mobile/.metro-health-check*
-
-
-# 本机 npm 走公司镜像（r.npm.sankuai.com），锁文件里的 resolved 地址不适合公开 CI
-# 与其他人使用；mobile/package-lock.json 不入库，由 npm install 生成。
-mobile/package-lock.json
