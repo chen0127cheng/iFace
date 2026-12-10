@@ -38,7 +38,3 @@ mobile/android/build/
 mobile/android/local.properties
 mobile/.metro-health-check*
 
-# Screenshots / analysis artifacts captured while porting the app
-capture/
-frontend-screens/
-screens/
