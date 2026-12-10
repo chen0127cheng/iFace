@@ -52,7 +52,7 @@ mobile/
 - 可选：Android Studio 或 `ANDROID_HOME` 指向 SDK
 
 ```bash
-# 安装依赖（本仓库使用 npm，已提交 package-lock.json）
+# 安装依赖（package-lock.json 不入库：本机 npm 走公司镜像，锁文件地址不适合公开使用）
 npm install
 
 # 同步题库（Web 端 public/questions 有更新时执行）

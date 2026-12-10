@@ -19,21 +19,23 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: mobile/package-lock.json
+          cache-dependency-path: mobile/package.json
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
-
+      # android-actions/setup-android 下载 SDK 偶发失败，所以这里只依赖 runner 自带的
+      # ANDROID_HOME / build-tools，NDK 交给 Gradle 自动安装（体积较大，只装一次）。
       - name: Install NDK
-        run: sdkmanager "ndk;27.1.12297006"
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;27.1.12297006" \
+            || echo "::warning::NDK 预装失败，交给 Gradle 自动下载"
 
       - name: Install project dependencies
         working-directory: mobile
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Assemble release + debug APKs
         working-directory: mobile/android
