@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!dist", "!docs/design"]
+    "includes": ["**", "!dist", "!docs/design", "!mobile"]
   },
   "linter": {
     "enabled": true,
