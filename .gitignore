@@ -30,3 +30,15 @@ dist-ssr
 # Test output
 test-results/
 playwright-report/
+
+# React Native app (mobile/) build artifacts
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/build/
+mobile/android/local.properties
+mobile/.metro-health-check*
+
+# Screenshots / analysis artifacts captured while porting the app
+capture/
+frontend-screens/
+screens/

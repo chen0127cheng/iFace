@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep the AsyncStorage JSON (study progress, notes, favourites) in Android auto-backup. -->
+<full-backup-content>
+    <include domain="database" path="RKStorage" />
+    <include domain="file" path="." />
+</full-backup-content>
